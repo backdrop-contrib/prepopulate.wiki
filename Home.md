@@ -137,17 +137,17 @@ FIELDS
         Checked: "Output this field as a link"
         Link path: /node/add/book?edit[og_group_ref][und][0][default]=%1
 
-Editing the Title field, further below in the field settings, there is a description of "Replacement patterns", which when open, reveals which tokens are usable as replacemet terms:
+Editing the Title field, further below in the field settings, there is a description of "Replacement patterns", which when opened, reveals which tokens are usable as replacemet terms:
 
-    [title] == Content: Title
-    %1 == OG membership: Group ID title
-    !1 == OG membership: Group ID input
+    - [title] == Content: Title
+    - %1 == OG membership: Group ID title
+    - !1 == OG membership: Group ID input
 
 The entry for the "Link Path:" is as follows, depending of the fields configuration:
 
   -  For Lists: `/node/add/book?edit[og_group_ref][und][0][default]=%1`
   -  For Checkboxes: `/node/add/book?edit[og_group_ref][und][0][default][%1]=%1`
-  -  For Autocomplete (Tags style): `/node/add/book?edit[og_group_ref][und][0][default]=[title_1]`
+  -  For Autocomplete (Tags style): `/node/add/book?edit[og_group_ref][und][0][default]=[title]`
 
 Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view, when used.
 
