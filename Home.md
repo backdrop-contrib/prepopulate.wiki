@@ -108,7 +108,7 @@ Viewing the HTML code for the selection, in my case as **List**, you will see it
         <option value="15">Group 4</option>
     </select> 
 
-So, there is the name to use with the Prepopulate module: name="og_group_ref[und][0][default][]", to use as "[og_group_ref][und][0][default]".
+So, there is the name to use with the Prepopulate module: 'name="og_group_ref[und][0][default][]"', to use as '[og_group_ref][und][0][default]'.
 
 ### Creating a View with a Link for "New Content"
 
@@ -138,14 +138,16 @@ FIELDS
         Link path: /node/add/book?edit[og_group_ref][und][0][default]=%1
 
 Editing the Title field, further below in the field settings, there is a description of "Replacement patterns", which when open, reveals which tokens are usable as replacemet terms:
+
     [title] == Content: Title
     %1 == OG membership: Group ID title
     !1 == OG membership: Group ID input
 
 The entry for the "Link Path:" is as follows, depending of the fields configuration:
-    For Lists: /node/add/book?edit[og_group_ref][und][0][default]=%1
-    For Checkboxes: /node/add/book?edit[og_group_ref][und][0][default][%1]=%1
-    For Autocomplete (Tags style): /node/add/book?edit[og_group_ref][und][0][default]=[title_1]
+
+  -  For Lists: /node/add/book?edit[og_group_ref][und][0][default]=%1
+  -  For Checkboxes: /node/add/book?edit[og_group_ref][und][0][default][%1]=%1
+  -  For Autocomplete (Tags style): /node/add/book?edit[og_group_ref][und][0][default]=[title_1]
 
 Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view, when used.
 
