@@ -93,3 +93,63 @@ Some characters can't be put into URLs. Spaces, for example, work mostly, but oc
 https://en.wikipedia.org/wiki/Percent-encoding
 
 If you're having trouble getting content into field names, or are getting 'page not found' errors from Drupal, you should check to ensure that illegal characters are properly encoded.
+
+## Example: Content of Organic Groups
+
+To use a Books content on Organic Groups it would be helpful, if the groups association is automaticly filled in the Groups audience field (og_group_ref). After Creation of a new book content, which is assigned as group content, the book contains this field with the title "Your groups", which by default contains the entry "- None -".
+
+Viewing the HTML code for the selection, in my case as **List**, you will see its structure, something like:
+
+`
+<select multiple="multiple" name="og_group_ref[und][0][default][]" id="edit-og-group-ref-und-0-default" class="form-select">
+    <option value="_none" selected="selected">- None -</option>
+    <option value="7">Group 1</option>
+    <option value="9">Group 2</option>
+    <option value="10">Group 3</option>
+    <option value="15">Group 4</option>
+</select> 
+`
+
+So, there is the name to use with the Prepopulate module: name="og_group_ref[und][0][default][]", to use as "[og_group_ref][und][0][default]".
+
+### Creating a View with a Link for "New Content"
+
+A View for User accounts is required.
+The following views configuration allows it, to be displayed only in a group with valid membership:
+
+RELATIONSHIPS
+
+    OG membership: OG membership from User account
+    (OG membership from user) OG membership: Group Node from OG membership
+
+CONTEXTUAL FILTERS
+
+    (OG membership from user) OG membership: Group ID -> set to "Provide default value" and "Content ID from URL"
+
+FILTER CRITERIA
+
+    User account: Active (Active)
+    User account: Current (Yes)
+
+FIELDS
+
+    (Group node from OG membership) Content: Title
+        Settings "Rewrite results":
+        Text: "Create new Book ..."
+        Checked: "Output this field as a link"
+        Link path: /node/add/book?edit[og_group_ref][und][0][default]=%1
+
+Editing the Title field, further below in the field settings, there is a description of "Replacement patterns", which when open, reveals which tokens are usable as replacemet terms:
+    [title] == Content: Title
+    %1 == OG membership: Group ID title
+    !1 == OG membership: Group ID input
+
+The entry for the "Link Path:" is as follows, depending of the fields configuration:
+    For Lists: /node/add/book?edit[og_group_ref][und][0][default]=%1
+    For Checkboxes: /node/add/book?edit[og_group_ref][und][0][default][%1]=%1
+    For Autocomplete (Tags style): /node/add/book?edit[og_group_ref][und][0][default]=[title_1]
+
+Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view, when used.
+
+
+
