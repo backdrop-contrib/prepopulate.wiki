@@ -145,9 +145,9 @@ Editing the Title field, further below in the field settings, there is a descrip
 
 The entry for the "Link Path:" is as follows, depending of the fields configuration:
 
-  -  `For Lists: /node/add/book?edit[og_group_ref][und][0][default]=%1`
-  -  `For Checkboxes: /node/add/book?edit[og_group_ref][und][0][default][%1]=%1`
-  -  `For Autocomplete (Tags style): /node/add/book?edit[og_group_ref][und][0][default]=[title_1]`
+  -  For Lists: `/node/add/book?edit[og_group_ref][und][0][default]=%1`
+  -  For Checkboxes: `/node/add/book?edit[og_group_ref][und][0][default][%1]=%1`
+  -  For Autocomplete (Tags style): `/node/add/book?edit[og_group_ref][und][0][default]=[title_1]`
 
 Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view, when used.
 
