@@ -96,9 +96,9 @@ If you're having trouble getting content into field names, or are getting 'page 
 
 ## Example: Content of Organic Groups
 
-To use a Books content on Organic Groups it would be helpful, if the groups association is automaticly filled in the Groups audience field (og_group_ref). After Creation of a new book content, which is assigned as group content, the book contains this field with the title "Your groups", which by default contains the entry "- None -".
+To use a Books content on Organic Groups, it would be helpful, to automatically fill in the groups association to the Groups audience field (og_group_ref). After Creation of a new book content, which is assigned as group content, the book contains this field with the title "Your groups", which by default contains the entry "- None -".
 
-Viewing the HTML code for the selection, in my case as **List**, you will see its structure, something like:
+Viewing the HTML code for the selection, in this case as **List**, we will see its structure, something like:
 
     <select multiple="multiple" name="og_group_ref[und][0][default][]" id="edit-og-group-ref-und-0-default" class="form-select">
         <option value="_none" selected="selected">- None -</option>
@@ -149,7 +149,7 @@ The entry for the "Link Path:" is as follows, depending of the fields configurat
   -  For Checkboxes: `/node/add/book?edit[og_group_ref][und][0][default][%1]=%1`
   -  For Autocomplete (Tags style): `/node/add/book?edit[og_group_ref][und][0][default]=[title]`
 
-Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view, when used.
+Using this view in a block on the sidebar (as example), gives there a link "Create new Book ...", which automatically fills in the groups association of the open group in the main content view to the new content, when used.
 
 
 
