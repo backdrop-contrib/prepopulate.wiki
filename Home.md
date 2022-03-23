@@ -100,13 +100,13 @@ To use a Books content on Organic Groups it would be helpful, if the groups asso
 
 Viewing the HTML code for the selection, in my case as **List**, you will see its structure, something like:
 
-<select multiple="multiple" name="og_group_ref[und][0][default][]" id="edit-og-group-ref-und-0-default" class="form-select">
-    <option value="_none" selected="selected">- None -</option>
-    <option value="7">Group 1</option>
-    <option value="9">Group 2</option>
-    <option value="10">Group 3</option>
-    <option value="15">Group 4</option>
-</select> 
+    <select multiple="multiple" name="og_group_ref[und][0][default][]" id="edit-og-group-ref-und-0-default" class="form-select">
+        <option value="_none" selected="selected">- None -</option>
+        <option value="7">Group 1</option>
+        <option value="9">Group 2</option>
+        <option value="10">Group 3</option>
+        <option value="15">Group 4</option>
+    </select> 
 
 So, there is the name to use with the Prepopulate module: name="og_group_ref[und][0][default][]", to use as "[og_group_ref][und][0][default]".
 
